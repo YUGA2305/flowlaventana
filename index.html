@@ -941,13 +941,25 @@
         }
 
         @keyframes flotarBurbuja {
-            0% { transform: translateY(0); }
-            100% { transform: translateY(-6px); }
+            0% {
+                transform: translateY(0);
+            }
+
+            100% {
+                transform: translateY(-6px);
+            }
         }
 
         @keyframes pulsoRegalo {
-            0%, 100% { transform: scale(1) rotate(0deg); }
-            50% { transform: scale(1.08) rotate(-6deg); }
+
+            0%,
+            100% {
+                transform: scale(1) rotate(0deg);
+            }
+
+            50% {
+                transform: scale(1.08) rotate(-6deg);
+            }
         }
 
         @media (max-width: 1120px) {
@@ -1038,8 +1050,10 @@
                 <span class="burbuja-titulo">Tarjetas de Regalo</span>
                 <span class="burbuja-desc">Adquiérelas en la tienda o por nuestras redes sociales.</span>
                 <div class="burbuja-acciones">
-                    <a href="#ubicacion" class="burbuja-link" onclick="cambiarSeccion('ubicacion', event)">Ver tienda</a>
-                    <a href="#redes-sociales" class="burbuja-link secundario" onclick="cambiarSeccion('redes-sociales', event)">Redes</a>
+                    <a href="#ubicacion" class="burbuja-link" onclick="cambiarSeccion('ubicacion', event)">Ver
+                        tienda</a>
+                    <a href="#redes-sociales" class="burbuja-link secundario"
+                        onclick="cambiarSeccion('redes-sociales', event)">Redes</a>
                 </div>
             </div>
             <button type="button" class="burbuja-cerrar" aria-label="Cerrar aviso"
@@ -1139,18 +1153,6 @@
                     <a href="https://drive.google.com/drive/folders/1-JeWi9vE0wrsA55WiT6m6rZEdK68dtx2" class="btn-drive"
                         target="_blank">
                         <span>Ver Shorts</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-
-                <!-- 6. Sandalias -->
-                <div class="cat-card">
-                    <img src="Flow la ventana 3d.png" alt="Sandalias" loading="lazy">
-                    <h3>Sandalias</h3>
-                    <p>Descubre nuestra variedad de Sandalias.</p>
-                    <a href="https://drive.google.com/drive/folders/1A0w5DpylESGn0HWiJNbzJOlUi1l7rvRN" class="btn-drive"
-                        target="_blank">
-                        <span>Ver Sandalias</span>
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
@@ -1274,7 +1276,8 @@
 
                 <p class="horario-texto">
                     <i class="fa-solid fa-clock"></i> <strong>Lunes a Sábado:</strong> 9:00 AM - 9:00 PM
-                    <span class="horario-domingo"><i class="fa-solid fa-clock"></i> <strong>Domingos:</strong> 9:00 AM - 3:00 PM</span>
+                    <span class="horario-domingo"><i class="fa-solid fa-clock"></i> <strong>Domingos:</strong> 9:00 AM -
+                        3:00 PM</span>
                 </p>
 
                 <a href="https://maps.app.goo.gl/9BhuG8QwNPARS6qL9" target="_blank" class="btn-maps">
