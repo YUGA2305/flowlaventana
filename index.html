@@ -638,93 +638,6 @@
             transform: scale(0.96);
         }
 
-        /* --- SECCIÓN: SOBRE NOSOTROS --- */
-        .nosotros-card {
-            background: linear-gradient(145deg, rgba(22, 22, 30, 0.88), rgba(12, 12, 16, 0.96));
-            backdrop-filter: blur(14px);
-            -webkit-backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            padding: 42px 35px;
-            border-radius: var(--card-radius);
-            display: flex;
-            align-items: center;
-            gap: 45px;
-            text-align: left;
-            box-shadow: 0 15px 45px rgba(0, 0, 0, 0.5), 0 0 30px rgba(255, 122, 0, 0.15);
-            margin: auto;
-            max-width: 950px;
-        }
-
-        .nosotros-texto-contenedor {
-            flex: 2;
-        }
-
-        .nosotros-texto-contenedor h3 {
-            font-family: 'Bebas Neue', sans-serif;
-            font-size: 2.8rem;
-            color: var(--color-primario);
-            margin-top: 0;
-            margin-bottom: 15px;
-            letter-spacing: 2px;
-            background: var(--gradiente-fuego);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            text-shadow: 0 0 15px rgba(255, 122, 0, 0.3);
-        }
-
-        .nosotros-texto-contenedor p {
-            font-size: 1.08rem;
-            line-height: 1.75;
-            color: #ddd;
-            margin-bottom: 22px;
-        }
-
-        .estilos-badges {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin: 25px 0;
-        }
-
-        .estilo-badge {
-            background: rgba(255, 122, 0, 0.12);
-            border: 1px solid rgba(255, 122, 0, 0.35);
-            color: var(--color-secundario);
-            padding: 9px 20px;
-            border-radius: 30px;
-            font-size: 0.95rem;
-            font-weight: 700;
-            display: inline-flex;
-            align-items: center;
-            gap: 9px;
-            transition: all 0.35s ease;
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
-        }
-
-        .estilo-badge:hover {
-            background: var(--gradiente-fuego);
-            color: #000;
-            transform: translateY(-3px) scale(1.05);
-            box-shadow: 0 0 25px rgba(255, 122, 0, 0.6);
-            border-color: transparent;
-        }
-
-        .nosotros-img-contenedor {
-            flex: 1;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-        }
-
-        .nosotros-video {
-            max-width: 100%;
-            max-height: 280px;
-            border-radius: 16px;
-            object-fit: cover;
-            filter: drop-shadow(0 0 15px rgba(255, 122, 0, 0.55));
-            animation: flowFlotarYBrillar 4s ease-in-out infinite;
-        }
-
         /* --- SECCIÓN: UBICACIÓN --- */
         .ubicacion-card {
             background: linear-gradient(145deg, rgba(22, 22, 30, 0.88), rgba(12, 12, 16, 0.96));
@@ -967,17 +880,6 @@
                 letter-spacing: 0.8px;
             }
 
-            .nosotros-card {
-                flex-direction: column;
-                text-align: center;
-                padding: 28px 20px;
-                gap: 25px;
-            }
-
-            .estilos-badges {
-                justify-content: center;
-            }
-
             .catalogo-grid {
                 grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
                 gap: 20px;
@@ -1003,7 +905,6 @@
 
         <!-- MENÚ DE NAVEGACIÓN -->
         <nav class="navbar">
-            <a href="#nosotros" onclick="cambiarSeccion('nosotros', event)">Nosotros</a>
             <a href="#catalogo" onclick="cambiarSeccion('catalogo', event)">Catálogo</a>
             <a href="#ubicacion" onclick="cambiarSeccion('ubicacion', event)">Ubicación</a>
             <a href="#redes-sociales" onclick="cambiarSeccion('redes-sociales', event)">Redes</a>
@@ -1217,29 +1118,7 @@
             </div>
         </section>
 
-        <!-- 2. SECCIÓN: ¿QUIÉNES SOMOS? -->
-        <section id="nosotros" class="seccion-contenedor">
-            <h2 class="titulo-seccion">¿Quiénes Somos?</h2>
-            <div class="nosotros-card">
-                <div class="nosotros-texto-contenedor">
-                    <h3>Flow La Ventana</h3>
-                    <p>Flow La Ventana mantiene tu esencia en cada paso. Te ofrecemos ropa urbana y casual con el
-                        balance perfecto entre comodidad, estilo y actitud.</p>
-                    <div class="estilos-badges">
-                        <span class="estilo-badge"><i class="fa-solid fa-fire"></i> Flow</span>
-                        <span class="estilo-badge"><i class="fa-solid fa-gem"></i> Premium</span>
-                        <span class="estilo-badge"><i class="fa-solid fa-shirt"></i> Exclusivo</span>
-                        <span class="estilo-badge"><i class="fa-solid fa-crown"></i> Calidad</span>
-                    </div>
-                    <p>Porque la moda y la comodidad van de la mano, súmate el mejor flow con nosotros.</p>
-                </div>
-                <div class="nosotros-img-contenedor">
-                    <video src="h%20el%207%20flow.mp4" class="nosotros-video" autoplay loop muted playsinline></video>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. SECCIÓN: UBICACIÓN -->
+        <!-- 2. SECCIÓN: UBICACIÓN -->
         <section id="ubicacion" class="seccion-contenedor">
             <h2 class="titulo-seccion">Ubicación</h2>
             <div class="ubicacion-card">
@@ -1265,7 +1144,7 @@
             </div>
         </section>
 
-        <!-- 4. SECCIÓN: REDES SOCIALES -->
+        <!-- 3. SECCIÓN: REDES SOCIALES -->
         <section id="redes-sociales" class="seccion-contenedor">
             <h2 class="titulo-seccion">Nuestras Redes</h2>
             <div class="redes-grid">
@@ -1336,7 +1215,7 @@
 
             // Pausar cualquier video que se esté reproduciendo al cambiar de sección para liberar CPU
             document.querySelectorAll('video').forEach(v => {
-                if (v && !v.classList.contains('nosotros-video')) {
+                if (v) {
                     v.pause();
                 }
             });
@@ -1421,7 +1300,7 @@
         }
 
         window.addEventListener('DOMContentLoaded', () => {
-            cambiarSeccion('nosotros');
+            cambiarSeccion('catalogo');
             iniciarCambioLogo();
             actualizarEstadoTienda();
             setInterval(actualizarEstadoTienda, 60000);
