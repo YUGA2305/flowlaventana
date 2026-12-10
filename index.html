@@ -77,6 +77,7 @@
             0% {
                 filter: blur(10px) saturate(1.2) brightness(1);
             }
+
             100% {
                 filter: blur(10px) saturate(1.4) brightness(1.12);
             }
@@ -153,6 +154,7 @@
                 opacity: 0.45;
                 transform: scale(0.92);
             }
+
             100% {
                 opacity: 1;
                 transform: scale(1.06);
@@ -270,6 +272,7 @@
                 box-shadow: 0 0 18px rgba(255, 204, 0, 0.3), 0 0 28px rgba(239, 68, 68, 0.22);
                 transform: translateY(0);
             }
+
             100% {
                 box-shadow: 0 0 30px rgba(255, 215, 0, 0.55), 0 0 44px rgba(16, 185, 129, 0.32);
                 transform: translateY(-2px);
@@ -327,10 +330,13 @@
         }
 
         @keyframes flowFlotarYBrillar {
-            0%, 100% {
+
+            0%,
+            100% {
                 transform: translateY(0px) scale(1);
                 filter: drop-shadow(0 0 15px rgba(255, 122, 0, 0.6)) drop-shadow(0 0 30px rgba(255, 204, 0, 0.3));
             }
+
             50% {
                 transform: translateY(-10px) scale(1.02);
                 filter: drop-shadow(0 0 25px rgba(255, 122, 0, 0.9)) drop-shadow(0 0 55px rgba(255, 204, 0, 0.6));
@@ -342,14 +348,17 @@
                 transform: scale(0.7) rotateX(30deg);
                 opacity: 0.7;
             }
+
             35% {
                 transform: scale(1.35) rotate(-3deg);
                 filter: drop-shadow(0 0 35px var(--color-primario)) drop-shadow(0 0 70px var(--color-secundario));
                 opacity: 1;
             }
+
             60% {
                 transform: scale(1.15) rotate(2deg);
             }
+
             100% {
                 transform: scale(1) rotate(0deg);
                 opacity: 1;
@@ -357,9 +366,20 @@
         }
 
         @keyframes auraOndaExplosion {
-            0% { transform: scale(0.2); opacity: 0.95; }
-            50% { transform: scale(3.5); opacity: 0.7; }
-            100% { transform: scale(5.5); opacity: 0; }
+            0% {
+                transform: scale(0.2);
+                opacity: 0.95;
+            }
+
+            50% {
+                transform: scale(3.5);
+                opacity: 0.7;
+            }
+
+            100% {
+                transform: scale(5.5);
+                opacity: 0;
+            }
         }
 
         /* --- CONTROL DE SECCIONES --- */
@@ -381,6 +401,7 @@
                 transform: translateY(30px) scale(0.97);
                 filter: blur(5px);
             }
+
             100% {
                 opacity: 1;
                 transform: translateY(0) scale(1);
@@ -459,8 +480,13 @@
         }
 
         @keyframes brilloEfecto {
-            0% { transform: translate(-35%, -35%) rotate(45deg); }
-            100% { transform: translate(35%, 35%) rotate(45deg); }
+            0% {
+                transform: translate(-35%, -35%) rotate(45deg);
+            }
+
+            100% {
+                transform: translate(35%, 35%) rotate(45deg);
+            }
         }
 
         .cat-card:hover {
@@ -481,10 +507,13 @@
         }
 
         @keyframes efecto-rgb-glow {
-            0%, 100% {
+
+            0%,
+            100% {
                 border-color: rgba(255, 122, 0, 0.6);
                 box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 25px rgba(255, 122, 0, 0.3);
             }
+
             50% {
                 border-color: rgba(255, 204, 0, 0.7);
                 box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8), 0 0 35px rgba(255, 204, 0, 0.45);
@@ -796,14 +825,164 @@
             transform: scale(1.15) rotate(6deg);
         }
 
+        /* --- BURBUJA TARJETAS DE REGALO DISPONIBLES --- */
+        .burbuja-regalo {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 998;
+            display: flex;
+            align-items: flex-start;
+            gap: 11px;
+            padding: 12px 14px;
+            border-radius: 22px 22px 6px 22px;
+            background: linear-gradient(145deg, rgba(28, 20, 14, 0.93), rgba(14, 14, 22, 0.96));
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            backdrop-filter: blur(14px);
+            -webkit-backdrop-filter: blur(14px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.65), 0 0 22px rgba(255, 122, 0, 0.35);
+            text-align: left;
+            max-width: 285px;
+            animation: flotarBurbuja 3.2s ease-in-out infinite alternate;
+        }
+
+        .burbuja-icono {
+            width: 38px;
+            height: 38px;
+            border-radius: 50%;
+            background: var(--gradiente-fuego);
+            color: #000;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            flex-shrink: 0;
+            margin-top: 2px;
+            box-shadow: 0 0 16px rgba(255, 204, 0, 0.6);
+            animation: pulsoRegalo 2.2s ease-in-out infinite;
+        }
+
+        .burbuja-texto {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            line-height: 1.25;
+        }
+
+        .burbuja-etiqueta {
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1.1px;
+            color: #25D366;
+        }
+
+        .burbuja-titulo {
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.24rem;
+            letter-spacing: 1px;
+            color: #fff;
+        }
+
+        .burbuja-desc {
+            font-size: 0.78rem;
+            color: #d1d5db;
+            line-height: 1.35;
+        }
+
+        .burbuja-acciones {
+            display: flex;
+            gap: 6px;
+            margin-top: 5px;
+            flex-wrap: wrap;
+        }
+
+        .burbuja-link {
+            font-size: 0.72rem;
+            font-weight: 700;
+            text-decoration: none;
+            color: #000;
+            background: var(--gradiente-fuego);
+            padding: 3px 9px;
+            border-radius: 20px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .burbuja-link:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 0 10px rgba(255, 204, 0, 0.65);
+        }
+
+        .burbuja-link.secundario {
+            background: rgba(255, 255, 255, 0.1);
+            color: var(--color-secundario);
+            border: 1px solid rgba(255, 215, 0, 0.35);
+        }
+
+        .burbuja-cerrar {
+            background: rgba(255, 255, 255, 0.08);
+            border: none;
+            color: #bbb;
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.75rem;
+            flex-shrink: 0;
+            transition: background 0.2s, color 0.2s;
+        }
+
+        .burbuja-cerrar:hover {
+            background: rgba(255, 122, 0, 0.35);
+            color: #fff;
+        }
+
+        @keyframes flotarBurbuja {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-6px); }
+        }
+
+        @keyframes pulsoRegalo {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.08) rotate(-6deg); }
+        }
+
+        @media (max-width: 1120px) {
+            .burbuja-regalo {
+                bottom: 74px;
+                right: 12px;
+                padding: 10px 12px;
+                gap: 9px;
+                max-width: 255px;
+            }
+
+            .burbuja-icono {
+                width: 34px;
+                height: 34px;
+                font-size: 1rem;
+            }
+
+            .burbuja-titulo {
+                font-size: 1.1rem;
+            }
+
+            .burbuja-desc {
+                font-size: 0.74rem;
+            }
+        }
+
         /* --- FOOTER --- */
         footer {
-            padding: 35px 20px 20px 20px;
-            background: #050507;
-            font-size: 0.9rem;
-            color: #666;
-            margin-top: 60px;
-            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 24px 20px 16px 20px;
+            background: transparent;
+            font-size: 0.92rem;
+            color: rgba(243, 244, 246, 0.75);
+            margin-top: 30px;
+            border-top: none;
+            text-shadow: 0 2px 8px rgba(0, 0, 0, 0.85);
         }
 
         /* Scrollbar */
@@ -851,6 +1030,24 @@
     <!-- CONTENEDOR PRINCIPAL -->
     <div class="main-wrapper">
 
+        <!-- BURBUJA FLOTANTE: TARJETAS DE REGALO DISPONIBLES -->
+        <aside class="burbuja-regalo" aria-label="Tarjetas de Regalo Disponibles">
+            <span class="burbuja-icono"><i class="fa-solid fa-gift"></i></span>
+            <div class="burbuja-texto">
+                <span class="burbuja-etiqueta">¡Ya disponibles!</span>
+                <span class="burbuja-titulo">Tarjetas de Regalo</span>
+                <span class="burbuja-desc">Adquiérelas en la tienda o por nuestras redes sociales.</span>
+                <div class="burbuja-acciones">
+                    <a href="#ubicacion" class="burbuja-link" onclick="cambiarSeccion('ubicacion', event)">Ver tienda</a>
+                    <a href="#redes-sociales" class="burbuja-link secundario" onclick="cambiarSeccion('redes-sociales', event)">Redes</a>
+                </div>
+            </div>
+            <button type="button" class="burbuja-cerrar" aria-label="Cerrar aviso"
+                onclick="this.parentElement.style.display='none'">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </aside>
+
         <!-- MENÚ DE NAVEGACIÓN -->
         <nav class="navbar">
             <a href="#catalogo" onclick="cambiarSeccion('catalogo', event)">Catálogo</a>
@@ -871,7 +1068,8 @@
                     <span>¡Feliz Navidad y Próspero Año Nuevo!</span>
                     <i class="fa-solid fa-champagne-glasses"></i>
                 </span>
-                <p class="fiestas-frase">¡Felices fiestas te desea <strong>Flow La Ventana</strong>! Que estas fechas brillen con el mejor estilo, alegría y bendiciones.</p>
+                <p class="fiestas-frase">¡Felices fiestas te desea <strong>Flow La Ventana</strong>! Que estas fechas
+                    brillen con el mejor estilo, alegría y bendiciones.</p>
             </div>
         </header>
 
@@ -880,9 +1078,22 @@
             <h2 class="titulo-seccion">Catálogo</h2>
 
             <div class="catalogo-grid">
-                <!-- 1. Manga Corta -->
+                <!-- 1. Promociones y Liquidaciones -->
+                <div class="cat-card promo-destacada">
+                    <img src="Flow la ventana 3d.png" alt="Promociones y Liquidaciones" loading="lazy">
+                    <h3>Promociones y Liquidaciones</h3>
+                    <p>¡Aprovecha! Entra aquí para ver todas las piezas seleccionadas que tenemos a un precio
+                        inigualable.</p>
+                    <a href="https://drive.google.com/drive/folders/154NpmQiE5r09mXlmknQSS7LANZ2d3Vap" class="btn-drive"
+                        target="_blank">
+                        <span>Ver Promociones</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                    </a>
+                </div>
+
+                <!-- 2. Manga Corta -->
                 <div class="cat-card">
-                    <img src="CamisaNegra.jpg" alt="Manga Corta" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Manga Corta" loading="lazy">
                     <h3>Manga Corta</h3>
                     <p>Descubre nuestra variedad de camisas manga corta, frescas, cómodas y con el mejor estilo.</p>
                     <a href="https://drive.google.com/drive/folders/1vR1U1E3utsJBgBS9kFhjAo2toswKAU2j" class="btn-drive"
@@ -892,9 +1103,9 @@
                     </a>
                 </div>
 
-                <!-- 2. Camisa Premium -->
+                <!-- 3. Camisa Premium -->
                 <div class="cat-card">
-                    <img src="CamisaPr.png" alt="Camisa Premium" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Camisa Premium" loading="lazy">
                     <h3>Camisa Premium</h3>
                     <p>Descubre nuestra variedad de Camisas Premium.</p>
                     <a href="https://drive.google.com/drive/folders/17KK8ywV0BcVINzTBNQSZs8gDGbGZugzB" class="btn-drive"
@@ -904,9 +1115,9 @@
                     </a>
                 </div>
 
-                <!-- 3. Manga Larga -->
+                <!-- 4. Manga Larga -->
                 <div class="cat-card">
-                    <img src="MangaL.jpg" alt="Manga Larga" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Manga Larga" loading="lazy">
                     <h3>Manga Larga</h3>
                     <p>Diseños frescos y cómodos ideales para protegerte del clima sin perder el estilo.</p>
                     <a href="https://drive.google.com/drive/folders/10BB3Wkg_yBQUAIzm-FecLt98B5P0ZpKp" class="btn-drive"
@@ -916,11 +1127,11 @@
                     </a>
                 </div>
 
-                <!-- 4. Short -->
+                <!-- 5. Short -->
                 <div class="cat-card">
                     <div class="card-media-container" onmouseenter="playCardVideo(this)"
                         onmouseleave="pauseCardVideo(this)" ontouchstart="playCardVideo(this)">
-                        <img src="Short.jpg" alt="Shorts" loading="lazy">
+                        <img src="Flow la ventana 3d.png" alt="Shorts" loading="lazy">
                         <video src="panta%20preee.mp4" muted loop playsinline></video>
                     </div>
                     <h3>Short</h3>
@@ -932,9 +1143,9 @@
                     </a>
                 </div>
 
-                <!-- 5. Sandalias -->
+                <!-- 6. Sandalias -->
                 <div class="cat-card">
-                    <img src="Sandalias.png" alt="Sandalias" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Sandalias" loading="lazy">
                     <h3>Sandalias</h3>
                     <p>Descubre nuestra variedad de Sandalias.</p>
                     <a href="https://drive.google.com/drive/folders/1A0w5DpylESGn0HWiJNbzJOlUi1l7rvRN" class="btn-drive"
@@ -944,9 +1155,9 @@
                     </a>
                 </div>
 
-                <!-- 6. Billeteras -->
+                <!-- 7. Billeteras -->
                 <div class="cat-card">
-                    <img src="Cartera.png" alt="Billeteras" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Billeteras" loading="lazy">
                     <h3>Billeteras</h3>
                     <p>Descubre nuestra variedad de Billeteras.</p>
                     <a href="https://drive.google.com/drive/folders/1-z2y0eC4utCekmPO4BUD0BbHHXGUhZ-z" class="btn-drive"
@@ -956,9 +1167,9 @@
                     </a>
                 </div>
 
-                <!-- 7. Bolsos -->
+                <!-- 8. Bolsos -->
                 <div class="cat-card">
-                    <img src="bolsos.png" alt="Bolsos" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Bolsos" loading="lazy">
                     <h3>Bolsos</h3>
                     <p>Descubre nuestra variedad de Bolsos.</p>
                     <a href="https://drive.google.com/drive/folders/102Vy5QEd89_MRtqSKngpeTzgQa_3aO3F" class="btn-drive"
@@ -968,9 +1179,9 @@
                     </a>
                 </div>
 
-                <!-- 8. Perfumes -->
+                <!-- 9. Perfumes -->
                 <div class="cat-card">
-                    <img src="perfumes.png" alt="Perfumes" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Perfumes" loading="lazy">
                     <h3>Perfumes</h3>
                     <p>Descubre nuestra variedad de Perfumes.</p>
                     <a href="https://drive.google.com/drive/folders/101296UeCkvbRqq3Ul6j6heghnYueq05d" class="btn-drive"
@@ -980,9 +1191,9 @@
                     </a>
                 </div>
 
-                <!-- 9. Reloj De Hombre -->
+                <!-- 10. Reloj De Hombre -->
                 <div class="cat-card">
-                    <img src="Reloj.png" alt="Reloj De Hombre" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Reloj De Hombre" loading="lazy">
                     <h3>Reloj De Hombre</h3>
                     <p>Descubre nuestra variedad de Reloj De Hombre.</p>
                     <a href="https://drive.google.com/drive/folders/1-egIitzFxcCE5IAYayKg7ukfdiqZWZEP" class="btn-drive"
@@ -992,9 +1203,9 @@
                     </a>
                 </div>
 
-                <!-- 10. Reloj De Mujer -->
+                <!-- 11. Reloj De Mujer -->
                 <div class="cat-card">
-                    <img src="Reloj%20de%20M.png" alt="Reloj De Mujer" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Reloj De Mujer" loading="lazy">
                     <h3>Reloj De Mujer</h3>
                     <p>Descubre nuestra variedad de Reloj De Mujer.</p>
                     <a href="https://drive.google.com/drive/folders/1-pJpRVvsufwpNO6bU26M1gh5o9rA3-Xt" class="btn-drive"
@@ -1004,9 +1215,9 @@
                     </a>
                 </div>
 
-                <!-- 11. Fajas -->
+                <!-- 12. Fajas -->
                 <div class="cat-card">
-                    <img src="Fajas.png" alt="Fajas" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Fajas" loading="lazy">
                     <h3>Fajas</h3>
                     <p>Descubre nuestra variedad de Fajas.</p>
                     <a href="https://drive.google.com/drive/folders/1-7IaZnhrA3EFSZYz_x1Eyi9iPIlxnJ8P" class="btn-drive"
@@ -1016,9 +1227,9 @@
                     </a>
                 </div>
 
-                <!-- 12. Joyeria -->
+                <!-- 13. Joyeria -->
                 <div class="cat-card">
-                    <img src="joyeria.png" alt="Joyeria" loading="lazy">
+                    <img src="Flow la ventana 3d.png" alt="Joyeria" loading="lazy">
                     <h3>Joyeria</h3>
                     <p>Descubre nuestra variedad de Joyeria.</p>
                     <a href="https://drive.google.com/drive/folders/102Y-jafNnLIKlOvFadsVMN83CIgzOZ8y" class="btn-drive"
@@ -1028,11 +1239,11 @@
                     </a>
                 </div>
 
-                <!-- 13. Gorras -->
+                <!-- 14. Gorras -->
                 <div class="cat-card">
                     <div class="card-media-container" onmouseenter="playCardVideo(this)"
                         onmouseleave="pauseCardVideo(this)" ontouchstart="playCardVideo(this)">
-                        <img src="Gorras.png" alt="Gorras" loading="lazy">
+                        <img src="Flow la ventana 3d.png" alt="Gorras" loading="lazy">
                         <video src="gorrasss.mp4" muted loop playsinline></video>
                     </div>
                     <h3>Gorras</h3>
@@ -1040,18 +1251,6 @@
                     <a href="https://drive.google.com/drive/folders/1-drqSBPDxxBzsROZuA454zoUVbCwS8dr" class="btn-drive"
                         target="_blank">
                         <span>Ver Gorras</span>
-                        <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                    </a>
-                </div>
-
-                <!-- 14. Promociones de 10mil -->
-                <div class="cat-card promo-destacada">
-                    <img src="Promo.png" alt="Promo de 10mil" loading="lazy">
-                    <h3 style="color: var(--color-secundario);">Promociones de 10mil</h3>
-                    <p>¡Aprovecha! Entra aquí para ver todas las piezas seleccionadas que tenemos a un precio inigualable.</p>
-                    <a href="https://drive.google.com/drive/folders/1Kitgn_ycmPuF_Z2hcGS2_N5EJaFqB4NK" class="btn-drive"
-                        target="_blank">
-                        <span>Ver Promociones</span>
                         <i class="fa-solid fa-arrow-up-right-from-square"></i>
                     </a>
                 </div>
@@ -1117,7 +1316,7 @@
             if (video) {
                 container.classList.add('video-activo');
                 video.currentTime = 0;
-                video.play().catch(() => {});
+                video.play().catch(() => { });
             }
         }
 
