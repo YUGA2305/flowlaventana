@@ -718,10 +718,10 @@
         }
 
         .horario-domingo {
-            font-size: 0.9rem;
-            color: #888;
+            font-size: 1rem;
+            color: #ddd;
             display: block;
-            margin-top: 5px;
+            margin-top: 6px;
         }
 
         .btn-maps {
@@ -1274,7 +1274,7 @@
 
                 <p class="horario-texto">
                     <i class="fa-solid fa-clock"></i> <strong>Lunes a Sábado:</strong> 9:00 AM - 9:00 PM
-                    <span class="horario-domingo">Domingos: Cerrado</span>
+                    <span class="horario-domingo"><i class="fa-solid fa-clock"></i> <strong>Domingos:</strong> 9:00 AM - 3:00 PM</span>
                 </p>
 
                 <a href="https://maps.app.goo.gl/9BhuG8QwNPARS6qL9" target="_blank" class="btn-maps">
@@ -1404,13 +1404,14 @@
                     if (part.type === 'hour') hour = parseInt(part.value, 10);
                 }
 
-                const diasAbiertos = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
-                const esDiaAbierto = diasAbiertos.includes(weekday);
-                const esHoraAbierta = hour >= 9 && hour < 21;
+                const diasSemana = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+                const esLunesASabado = diasSemana.includes(weekday);
+                const esDomingo = weekday === "Sun";
+                const estaAbierto = (esLunesASabado && hour >= 9 && hour < 21) || (esDomingo && hour >= 9 && hour < 15);
 
                 const badgeContainer = document.getElementById('estado-tienda');
                 if (badgeContainer) {
-                    if (esDiaAbierto && esHoraAbierta) {
+                    if (estaAbierto) {
                         badgeContainer.innerHTML = '<span class="status-badge abierto"><i class="fa-solid fa-circle-check"></i> Abierto Ahora</span>';
                     } else {
                         badgeContainer.innerHTML = '<span class="status-badge cerrado"><i class="fa-solid fa-circle-xmark"></i> Cerrado Ahora</span>';
@@ -1419,7 +1420,7 @@
             } catch (error) {
                 const badgeContainer = document.getElementById('estado-tienda');
                 if (badgeContainer) {
-                    badgeContainer.innerHTML = '<span class="status-badge abierto"><i class="fa-regular fa-clock"></i> Lunes a Sábado: 9am - 9pm</span>';
+                    badgeContainer.innerHTML = '<span class="status-badge abierto"><i class="fa-regular fa-clock"></i> Lun-Sáb: 9am-9pm | Dom: 9am-3pm</span>';
                 }
             }
         }
