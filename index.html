@@ -56,18 +56,30 @@
             width: 100%;
             height: 100%;
             background-image:
-                radial-gradient(circle at 15% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
-                radial-gradient(circle at 85% 22%, rgba(220, 38, 38, 0.15) 0%, transparent 44%),
-                radial-gradient(circle at 50% 82%, rgba(255, 204, 0, 0.14) 0%, transparent 48%),
-                linear-gradient(180deg, rgba(6, 10, 18, 0.88) 0%, rgba(10, 8, 14, 0.91) 55%, rgba(14, 9, 8, 0.94) 100%),
+                radial-gradient(circle at 14% 16%, rgba(16, 185, 129, 0.38) 0%, transparent 46%),
+                radial-gradient(circle at 86% 18%, rgba(239, 68, 68, 0.38) 0%, transparent 46%),
+                radial-gradient(circle at 50% 42%, rgba(255, 215, 0, 0.24) 0%, transparent 52%),
+                radial-gradient(circle at 20% 84%, rgba(220, 38, 38, 0.30) 0%, transparent 48%),
+                radial-gradient(circle at 82% 82%, rgba(16, 185, 129, 0.30) 0%, transparent 48%),
+                linear-gradient(180deg, rgba(7, 13, 28, 0.78) 0%, rgba(18, 10, 22, 0.82) 52%, rgba(20, 12, 8, 0.86) 100%),
                 url('favela.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            filter: blur(12px);
+            filter: blur(10px) saturate(1.25);
             transform: scale(1.05);
             z-index: -2;
             pointer-events: none;
+            animation: auroraFestiva 12s ease-in-out infinite alternate;
+        }
+
+        @keyframes auroraFestiva {
+            0% {
+                filter: blur(10px) saturate(1.2) brightness(1);
+            }
+            100% {
+                filter: blur(10px) saturate(1.4) brightness(1.12);
+            }
         }
 
         #fondo-festivo {
@@ -85,23 +97,24 @@
             top: 0;
             left: 0;
             width: 100%;
-            height: 24px;
+            height: 30px;
             display: flex;
             justify-content: space-around;
             align-items: flex-start;
             z-index: 10;
             pointer-events: none;
             overflow: hidden;
-            border-top: 2px solid rgba(255, 204, 0, 0.18);
+            border-top: 3px solid rgba(16, 185, 129, 0.45);
+            background: linear-gradient(180deg, rgba(16, 185, 129, 0.12) 0%, transparent 100%);
         }
 
         .luz-foco {
-            width: 8px;
-            height: 12px;
+            width: 10px;
+            height: 15px;
             border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
-            margin-top: 2px;
+            margin-top: 3px;
             position: relative;
-            animation: parpadeoFestivo 2.6s ease-in-out infinite alternate;
+            animation: parpadeoFestivo 1.9s ease-in-out infinite alternate;
         }
 
         .luz-foco::before {
@@ -201,7 +214,66 @@
 
         /* --- HEADER & LOGO --- */
         header {
-            padding: 2.2rem 0 1rem 0;
+            padding: 2.4rem 16px 0.8rem 16px;
+        }
+
+        .banner-fiestas {
+            max-width: 720px;
+            margin: 14px auto 0 auto;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .fiestas-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-family: 'Bebas Neue', sans-serif;
+            font-size: 1.45rem;
+            letter-spacing: 2.5px;
+            color: #FFF9E6;
+            background: linear-gradient(135deg, rgba(185, 28, 28, 0.72) 0%, rgba(217, 119, 6, 0.68) 50%, rgba(6, 95, 70, 0.72) 100%);
+            border: 1px solid rgba(255, 215, 0, 0.6);
+            box-shadow: 0 0 24px rgba(255, 204, 0, 0.35), 0 0 40px rgba(239, 68, 68, 0.22);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            animation: brilloFiestas 3.2s ease-in-out infinite alternate;
+        }
+
+        .fiestas-badge i {
+            color: #FFD700;
+            filter: drop-shadow(0 0 6px rgba(255, 215, 0, 0.8));
+        }
+
+        .fiestas-frase {
+            font-size: 1rem;
+            color: #FDE68A;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+            background: rgba(12, 12, 18, 0.55);
+            border: 1px solid rgba(255, 215, 0, 0.22);
+            padding: 8px 18px;
+            border-radius: 16px;
+            backdrop-filter: blur(8px);
+            -webkit-backdrop-filter: blur(8px);
+        }
+
+        .fiestas-frase strong {
+            color: #FFD700;
+        }
+
+        @keyframes brilloFiestas {
+            0% {
+                box-shadow: 0 0 18px rgba(255, 204, 0, 0.3), 0 0 28px rgba(239, 68, 68, 0.22);
+                transform: translateY(0);
+            }
+            100% {
+                box-shadow: 0 0 30px rgba(255, 215, 0, 0.55), 0 0 44px rgba(16, 185, 129, 0.32);
+                transform: translateY(-2px);
+            }
         }
 
         .logo-wrapper {
@@ -793,6 +865,14 @@
                 <img src="Gemini_Generated_Image_a9igk1a9igk1a9ig__1_-removebg-preview.png" alt="Flow La Ventana"
                     class="logo logo-secondary">
             </div>
+            <div class="banner-fiestas">
+                <span class="fiestas-badge">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <span>¡Feliz Navidad y Próspero Año Nuevo!</span>
+                    <i class="fa-solid fa-champagne-glasses"></i>
+                </span>
+                <p class="fiestas-frase">¡Felices fiestas te desea <strong>Flow La Ventana</strong>! Que estas fechas brillen con el mejor estilo, alegría y bendiciones.</p>
+            </div>
         </header>
 
         <!-- 1. SECCIÓN: CATÁLOGO -->
@@ -994,7 +1074,7 @@
                 </div>
 
                 <p class="horario-texto">
-                    <i class="fa-solid fa-clock"></i> <strong>Lunes a Sábado:</strong> 10:00 AM - 8:00 PM
+                    <i class="fa-solid fa-clock"></i> <strong>Lunes a Sábado:</strong> 9:00 AM - 9:00 PM
                     <span class="horario-domingo">Domingos: Cerrado</span>
                 </p>
 
@@ -1127,7 +1207,7 @@
 
                 const diasAbiertos = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
                 const esDiaAbierto = diasAbiertos.includes(weekday);
-                const esHoraAbierta = hour >= 10 && hour < 20;
+                const esHoraAbierta = hour >= 9 && hour < 21;
 
                 const badgeContainer = document.getElementById('estado-tienda');
                 if (badgeContainer) {
@@ -1140,7 +1220,7 @@
             } catch (error) {
                 const badgeContainer = document.getElementById('estado-tienda');
                 if (badgeContainer) {
-                    badgeContainer.innerHTML = '<span class="status-badge abierto"><i class="fa-regular fa-clock"></i> Lunes a Sábado: 10am - 8pm</span>';
+                    badgeContainer.innerHTML = '<span class="status-badge abierto"><i class="fa-regular fa-clock"></i> Lunes a Sábado: 9am - 9pm</span>';
                 }
             }
         }
@@ -1186,30 +1266,67 @@
 
             const paletaFuegos = ['#FFD700', '#FFCC00', '#FF7A00', '#FFF6D6', '#FF3B30', '#10B981', '#38BDF8', '#F43F5E'];
             const paletaBokeh = ['rgba(255, 215, 0, ', 'rgba(239, 68, 68, ', 'rgba(16, 185, 129, ', 'rgba(255, 245, 210, '];
-            const maxChispas = () => (window.innerWidth < 768 ? 280 : 480);
+            const maxChispas = () => (window.innerWidth < 768 ? 340 : 560);
 
             function crearCopo(aleatorioY = true) {
+                const esCristal = Math.random() < 0.28;
                 return {
                     x: Math.random() * width,
-                    y: aleatorioY ? Math.random() * height : -10,
-                    r: 1.2 + Math.random() * 2.6,
-                    vy: 0.35 + Math.random() * 0.85,
-                    vx: (Math.random() - 0.5) * 0.35,
+                    y: aleatorioY ? Math.random() * height : -12,
+                    r: esCristal ? (3.2 + Math.random() * 3.2) : (1.3 + Math.random() * 2.5),
+                    vy: 0.45 + Math.random() * 0.95,
+                    vx: (Math.random() - 0.5) * 0.4,
                     fase: Math.random() * Math.PI * 2,
-                    opacidad: 0.28 + Math.random() * 0.5,
-                    dorado: Math.random() < 0.2
+                    rotacion: Math.random() * Math.PI,
+                    velRot: (Math.random() - 0.5) * 0.02,
+                    opacidad: 0.38 + Math.random() * 0.55,
+                    dorado: Math.random() < 0.26,
+                    esCristal
                 };
             }
 
             function crearDestello() {
+                const esOrbe = Math.random() < 0.32;
                 return {
                     x: Math.random() * width,
                     y: Math.random() * height,
-                    r: 1 + Math.random() * 2.4,
+                    r: esOrbe ? (10 + Math.random() * 22) : (1.5 + Math.random() * 3.0),
                     fase: Math.random() * Math.PI * 2,
-                    vel: 0.015 + Math.random() * 0.03,
+                    vel: 0.02 + Math.random() * 0.035,
+                    esOrbe,
+                    esEstrella: !esOrbe && Math.random() < 0.55,
                     colorBase: paletaBokeh[Math.floor(Math.random() * paletaBokeh.length)]
                 };
+            }
+
+            function dibujarCopoCristal(x, y, radio, rotacion, color) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.rotate(rotacion);
+                ctx.strokeStyle = color;
+                ctx.lineWidth = 1.1;
+                for (let a = 0; a < 3; a++) {
+                    ctx.rotate(Math.PI / 3);
+                    ctx.beginPath();
+                    ctx.moveTo(-radio, 0);
+                    ctx.lineTo(radio, 0);
+                    ctx.stroke();
+                }
+                ctx.restore();
+            }
+
+            function dibujarEstrellaBrillo(x, y, radio, color) {
+                ctx.save();
+                ctx.translate(x, y);
+                ctx.fillStyle = color;
+                ctx.beginPath();
+                ctx.moveTo(0, -radio * 2.2);
+                ctx.quadraticCurveTo(0, 0, radio * 2.2, 0);
+                ctx.quadraticCurveTo(0, 0, 0, radio * 2.2);
+                ctx.quadraticCurveTo(0, 0, -radio * 2.2, 0);
+                ctx.quadraticCurveTo(0, 0, 0, -radio * 2.2);
+                ctx.fill();
+                ctx.restore();
             }
 
             function lanzarCohete() {
@@ -1349,8 +1466,8 @@
                 canvas.height = Math.floor(height * dpr);
                 ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-                const totalCopos = width < 768 ? 44 : 80;
-                const totalDestellos = width < 768 ? 18 : 32;
+                const totalCopos = width < 768 ? 56 : 105;
+                const totalDestellos = width < 768 ? 26 : 46;
 
                 copos = Array.from({ length: totalCopos }, () => crearCopo(true));
                 destellos = Array.from({ length: totalDestellos }, () => crearDestello());
@@ -1359,49 +1476,70 @@
             function dibujarCuadro(timestamp) {
                 ctx.clearRect(0, 0, width, height);
 
-                // Destellos y bokeh navideño / año nuevo
+                // Orbes bokeh y estrellas centelleantes de Navidad y Año Nuevo
                 for (const d of destellos) {
                     d.fase += d.vel;
-                    const alpha = 0.14 + (Math.sin(d.fase) + 1) * 0.22;
-                    ctx.beginPath();
-                    ctx.arc(d.x, d.y, d.r * 2.2, 0, Math.PI * 2);
-                    ctx.fillStyle = `${d.colorBase}${alpha.toFixed(2)})`;
-                    ctx.fill();
+                    if (d.esOrbe) {
+                        const alphaOrbe = 0.05 + (Math.sin(d.fase) + 1) * 0.06;
+                        const grad = ctx.createRadialGradient(d.x, d.y, 0, d.x, d.y, d.r);
+                        grad.addColorStop(0, `${d.colorBase}${(alphaOrbe * 1.4).toFixed(2)})`);
+                        grad.addColorStop(1, `${d.colorBase}0)`);
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.r, 0, Math.PI * 2);
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                    } else if (d.esEstrella) {
+                        const alphaEst = 0.25 + (Math.sin(d.fase) + 1) * 0.35;
+                        dibujarEstrellaBrillo(d.x, d.y, d.r, `${d.colorBase}${alphaEst.toFixed(2)})`);
+                    } else {
+                        const alpha = 0.18 + (Math.sin(d.fase) + 1) * 0.26;
+                        ctx.beginPath();
+                        ctx.arc(d.x, d.y, d.r * 2.1, 0, Math.PI * 2);
+                        ctx.fillStyle = `${d.colorBase}${alpha.toFixed(2)})`;
+                        ctx.fill();
+                    }
                 }
 
-                // Nieve suave de Navidad
+                // Nieve y cristales navideños
                 for (const c of copos) {
                     if (!reduceMotion) {
                         c.fase += 0.018;
-                        c.x += c.vx + Math.sin(c.fase) * 0.28;
+                        c.rotacion += c.velRot;
+                        c.x += c.vx + Math.sin(c.fase) * 0.32;
                         c.y += c.vy;
 
-                        if (c.y > height + 10) {
-                            c.y = -10;
+                        if (c.y > height + 12) {
+                            c.y = -12;
                             c.x = Math.random() * width;
                         }
-                        if (c.x > width + 10) c.x = -10;
-                        if (c.x < -10) c.x = width + 10;
+                        if (c.x > width + 12) c.x = -12;
+                        if (c.x < -12) c.x = width + 12;
                     }
 
-                    ctx.beginPath();
-                    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
-                    ctx.fillStyle = c.dorado
+                    const colorCopo = c.dorado
                         ? `rgba(255, 223, 128, ${c.opacidad})`
                         : `rgba(255, 255, 255, ${c.opacidad})`;
-                    ctx.fill();
+
+                    if (c.esCristal) {
+                        dibujarCopoCristal(c.x, c.y, c.r, c.rotacion, colorCopo);
+                    } else {
+                        ctx.beginPath();
+                        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                        ctx.fillStyle = colorCopo;
+                        ctx.fill();
+                    }
                 }
 
                 // Juegos pirotécnicos desde el logo y en todo el fondo
                 if (!reduceMotion) {
-                    if (timestamp - ultimoCoheteLogo > 2200 && cohetes.length < 8) {
+                    if (timestamp - ultimoCoheteLogo > 2000 && cohetes.length < 9) {
                         lanzarFuegoDesdeLogo(false);
                         ultimoCoheteLogo = timestamp;
                     }
 
-                    if (timestamp - ultimoCohete > 1150 && cohetes.length < 8) {
+                    if (timestamp - ultimoCohete > 950 && cohetes.length < 9) {
                         lanzarCohete();
-                        if (Math.random() < 0.35) {
+                        if (Math.random() < 0.45) {
                             lanzarCohete();
                         }
                         ultimoCohete = timestamp;
