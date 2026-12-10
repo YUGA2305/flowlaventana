@@ -47,7 +47,7 @@
             line-height: 1.5;
         }
 
-        /* --- FONDO DEEP ATMOSPHERIC --- */
+        /* --- FONDO NAVIDEÑO Y AÑO NUEVO --- */
         body::before {
             content: '';
             position: fixed;
@@ -55,14 +55,95 @@
             left: 0;
             width: 100%;
             height: 100%;
-            background-image: linear-gradient(rgba(8, 8, 10, 0.90), rgba(8, 8, 10, 0.92)), url('favela.jpg');
+            background-image:
+                radial-gradient(circle at 15% 18%, rgba(16, 185, 129, 0.14) 0%, transparent 42%),
+                radial-gradient(circle at 85% 22%, rgba(220, 38, 38, 0.15) 0%, transparent 44%),
+                radial-gradient(circle at 50% 82%, rgba(255, 204, 0, 0.14) 0%, transparent 48%),
+                linear-gradient(180deg, rgba(6, 10, 18, 0.88) 0%, rgba(10, 8, 14, 0.91) 55%, rgba(14, 9, 8, 0.94) 100%),
+                url('favela.jpg');
             background-size: cover;
             background-position: center;
             background-repeat: no-repeat;
-            filter: blur(14px);
+            filter: blur(12px);
             transform: scale(1.05);
+            z-index: -2;
+            pointer-events: none;
+        }
+
+        #fondo-festivo {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
             z-index: -1;
             pointer-events: none;
+        }
+
+        .luces-navidad {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 24px;
+            display: flex;
+            justify-content: space-around;
+            align-items: flex-start;
+            z-index: 10;
+            pointer-events: none;
+            overflow: hidden;
+            border-top: 2px solid rgba(255, 204, 0, 0.18);
+        }
+
+        .luz-foco {
+            width: 8px;
+            height: 12px;
+            border-radius: 50% 50% 50% 50% / 35% 35% 65% 65%;
+            margin-top: 2px;
+            position: relative;
+            animation: parpadeoFestivo 2.6s ease-in-out infinite alternate;
+        }
+
+        .luz-foco::before {
+            content: '';
+            position: absolute;
+            top: -3px;
+            left: 2px;
+            width: 4px;
+            height: 3px;
+            background: #2b2b30;
+            border-radius: 1px;
+        }
+
+        .luz-foco.oro {
+            background: #FFD700;
+            box-shadow: 0 0 10px #FFD700, 0 0 20px rgba(255, 215, 0, 0.6);
+        }
+
+        .luz-foco.rojo {
+            background: #EF4444;
+            box-shadow: 0 0 10px #EF4444, 0 0 20px rgba(239, 68, 68, 0.6);
+        }
+
+        .luz-foco.verde {
+            background: #10B981;
+            box-shadow: 0 0 10px #10B981, 0 0 20px rgba(16, 185, 129, 0.6);
+        }
+
+        .luz-foco.blanco {
+            background: #FFF6D6;
+            box-shadow: 0 0 10px #FFF6D6, 0 0 18px rgba(255, 246, 214, 0.65);
+        }
+
+        @keyframes parpadeoFestivo {
+            0% {
+                opacity: 0.45;
+                transform: scale(0.92);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1.06);
+            }
         }
 
         /* --- CONTENEDOR PRINCIPAL --- */
@@ -691,6 +772,10 @@
 
 <body>
 
+    <!-- FONDO FESTIVO (NAVIDAD Y AÑO NUEVO) -->
+    <canvas id="fondo-festivo" aria-hidden="true"></canvas>
+    <div class="luces-navidad" id="luces-navidad" aria-hidden="true"></div>
+
     <!-- CONTENEDOR PRINCIPAL -->
     <div class="main-wrapper">
 
@@ -984,11 +1069,9 @@
 
             window.scrollTo({ top: 0, behavior: 'smooth' });
 
-            const logoWrapper = document.querySelector('.logo-wrapper');
-            if (logoWrapper) {
-                logoWrapper.classList.remove('animar-logo');
-                void logoWrapper.offsetWidth;
-                logoWrapper.classList.add('animar-logo');
+            activarPulsoLogo();
+            if (typeof window.dispararFuegoLogo === 'function') {
+                window.dispararFuegoLogo(false);
             }
 
             const enlaces = document.querySelectorAll('.navbar a');
@@ -999,6 +1082,15 @@
             } else {
                 const enlace = document.querySelector(`.navbar a[href="#${idSeccion}"]`);
                 if (enlace) enlace.classList.add('activa');
+            }
+        }
+
+        function activarPulsoLogo() {
+            const logoWrapper = document.querySelector('.logo-wrapper');
+            if (logoWrapper) {
+                logoWrapper.classList.remove('animar-logo');
+                void logoWrapper.offsetWidth;
+                logoWrapper.classList.add('animar-logo');
             }
         }
 
@@ -1053,11 +1145,421 @@
             }
         }
 
+        function iniciarLucesNavidad() {
+            const contenedor = document.getElementById('luces-navidad');
+            if (!contenedor) return;
+
+            const colores = ['oro', 'rojo', 'verde', 'blanco'];
+            const renderLuces = () => {
+                const cantidad = window.innerWidth < 768 ? 14 : 28;
+                contenedor.innerHTML = '';
+                for (let i = 0; i < cantidad; i++) {
+                    const foco = document.createElement('span');
+                    foco.className = `luz-foco ${colores[i % colores.length]}`;
+                    foco.style.animationDelay = `${(i % 5) * 0.45}s`;
+                    contenedor.appendChild(foco);
+                }
+            };
+
+            renderLuces();
+            window.addEventListener('resize', renderLuces);
+        }
+
+        function iniciarFondoFestivo() {
+            const canvas = document.getElementById('fondo-festivo');
+            if (!canvas) return;
+            const ctx = canvas.getContext('2d');
+            if (!ctx) return;
+
+            const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let width = 0;
+            let height = 0;
+            let dpr = 1;
+            let animationId = null;
+            let copos = [];
+            let destellos = [];
+            let cohetes = [];
+            let chispas = [];
+            let ondasExplosion = [];
+            let ultimoCohete = 0;
+            let ultimoCoheteLogo = 0;
+
+            const paletaFuegos = ['#FFD700', '#FFCC00', '#FF7A00', '#FFF6D6', '#FF3B30', '#10B981', '#38BDF8', '#F43F5E'];
+            const paletaBokeh = ['rgba(255, 215, 0, ', 'rgba(239, 68, 68, ', 'rgba(16, 185, 129, ', 'rgba(255, 245, 210, '];
+            const maxChispas = () => (window.innerWidth < 768 ? 280 : 480);
+
+            function crearCopo(aleatorioY = true) {
+                return {
+                    x: Math.random() * width,
+                    y: aleatorioY ? Math.random() * height : -10,
+                    r: 1.2 + Math.random() * 2.6,
+                    vy: 0.35 + Math.random() * 0.85,
+                    vx: (Math.random() - 0.5) * 0.35,
+                    fase: Math.random() * Math.PI * 2,
+                    opacidad: 0.28 + Math.random() * 0.5,
+                    dorado: Math.random() < 0.2
+                };
+            }
+
+            function crearDestello() {
+                return {
+                    x: Math.random() * width,
+                    y: Math.random() * height,
+                    r: 1 + Math.random() * 2.4,
+                    fase: Math.random() * Math.PI * 2,
+                    vel: 0.015 + Math.random() * 0.03,
+                    colorBase: paletaBokeh[Math.floor(Math.random() * paletaBokeh.length)]
+                };
+            }
+
+            function lanzarCohete() {
+                cohetes.push({
+                    x: width * (0.08 + Math.random() * 0.84),
+                    y: height + 12,
+                    vx: (Math.random() - 0.5) * 2.1,
+                    vy: -(6.8 + Math.random() * 3.4),
+                    objetivoY: height * (0.12 + Math.random() * 0.42),
+                    color: paletaFuegos[Math.floor(Math.random() * paletaFuegos.length)],
+                    desdeLogo: false,
+                    estela: []
+                });
+            }
+
+            function obtenerCentroLogo() {
+                const logoWrapper = document.querySelector('.logo-wrapper');
+                if (!logoWrapper) return null;
+                const rect = logoWrapper.getBoundingClientRect();
+                if (rect.width === 0 || rect.bottom < 0 || rect.top > height) return null;
+                return {
+                    x: rect.left + rect.width / 2,
+                    y: rect.top + rect.height / 2
+                };
+            }
+
+            function agregarChispa(chispa) {
+                if (chispas.length >= maxChispas()) {
+                    chispas.shift();
+                }
+                chispas.push(chispa);
+            }
+
+            function explotarCohete(x, y, colorPrincipal, opciones = {}) {
+                const {
+                    cantidad = window.innerWidth < 768 ? 36 : 56,
+                    escalaVel = 1,
+                    esFuente = false
+                } = opciones;
+
+                const colorSecundario = paletaFuegos[Math.floor(Math.random() * paletaFuegos.length)];
+                const estilo = esFuente ? 'fuente' : ['crisantemo', 'doble', 'sauce'][Math.floor(Math.random() * 3)];
+
+                ondasExplosion.push({
+                    x,
+                    y,
+                    radio: 4,
+                    maxRadio: esFuente ? 42 : 68 * escalaVel,
+                    vida: 1,
+                    color: colorPrincipal
+                });
+
+                for (let i = 0; i < cantidad; i++) {
+                    let angulo;
+                    let vel;
+                    let decaimiento;
+                    let gravedad = 0.045;
+                    let color = colorPrincipal;
+
+                    if (estilo === 'fuente') {
+                        angulo = -Math.PI / 2 + (Math.random() - 0.5) * 1.45;
+                        vel = (2.2 + Math.random() * 3.8) * escalaVel;
+                        decaimiento = 0.02 + Math.random() * 0.018;
+                        gravedad = 0.075;
+                        color = i % 3 === 0 ? '#FFF6D6' : (i % 2 === 0 ? '#FFD700' : '#FF7A00');
+                    } else if (estilo === 'doble') {
+                        const anilloInterno = i < cantidad * 0.4;
+                        angulo = (Math.PI * 2 * i) / cantidad + (Math.random() - 0.5) * 0.2;
+                        vel = (anilloInterno ? (1.2 + Math.random() * 1.5) : (2.8 + Math.random() * 2.4)) * escalaVel;
+                        decaimiento = 0.013 + Math.random() * 0.012;
+                        color = anilloInterno ? colorSecundario : colorPrincipal;
+                    } else if (estilo === 'sauce') {
+                        angulo = (Math.PI * 2 * i) / cantidad + (Math.random() - 0.5) * 0.25;
+                        vel = (1.6 + Math.random() * 3.4) * escalaVel;
+                        decaimiento = 0.009 + Math.random() * 0.008;
+                        gravedad = 0.062;
+                        color = i % 4 === 0 ? '#FFF6D6' : '#FFD700';
+                    } else {
+                        angulo = (Math.PI * 2 * i) / cantidad + (Math.random() - 0.5) * 0.22;
+                        vel = (1.5 + Math.random() * 3.6) * escalaVel;
+                        decaimiento = 0.013 + Math.random() * 0.013;
+                        color = i % 3 === 0 ? colorSecundario : colorPrincipal;
+                    }
+
+                    agregarChispa({
+                        x,
+                        y,
+                        vx: Math.cos(angulo) * vel,
+                        vy: Math.sin(angulo) * vel,
+                        vida: 1,
+                        decaimiento,
+                        gravedad,
+                        radio: 1.5 + Math.random() * 2.0,
+                        color,
+                        parpadeo: Math.random() < 0.45,
+                        estela: []
+                    });
+                }
+            }
+
+            function lanzarFuegoDesdeLogo(intenso = false) {
+                if (reduceMotion) return;
+                const centro = obtenerCentroLogo();
+                if (!centro) return;
+
+                const cantidadCohetes = intenso ? 5 : 2;
+                for (let i = 0; i < cantidadCohetes; i++) {
+                    const paso = cantidadCohetes === 1 ? 0 : (i / (cantidadCohetes - 1)) * 2 - 1;
+                    const direccion = paso * (intenso ? 3.8 : 2.3) + (Math.random() - 0.5) * 0.55;
+                    cohetes.push({
+                        x: centro.x + (Math.random() - 0.5) * 24,
+                        y: centro.y - 10,
+                        vx: direccion,
+                        vy: -(3.0 + Math.random() * 1.6),
+                        objetivoY: Math.max(22, centro.y - (52 + Math.random() * 62)),
+                        color: paletaFuegos[Math.floor(Math.random() * paletaFuegos.length)],
+                        desdeLogo: true,
+                        estela: []
+                    });
+                }
+
+                // Chorro pirotécnico saliendo directo del logo
+                explotarCohete(centro.x, centro.y - 6, '#FFD700', {
+                    cantidad: intenso ? 44 : 22,
+                    escalaVel: intenso ? 1.25 : 0.85,
+                    esFuente: true
+                });
+            }
+
+            window.dispararFuegoLogo = lanzarFuegoDesdeLogo;
+
+            function redimensionar() {
+                dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                canvas.width = Math.floor(width * dpr);
+                canvas.height = Math.floor(height * dpr);
+                ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+                const totalCopos = width < 768 ? 44 : 80;
+                const totalDestellos = width < 768 ? 18 : 32;
+
+                copos = Array.from({ length: totalCopos }, () => crearCopo(true));
+                destellos = Array.from({ length: totalDestellos }, () => crearDestello());
+            }
+
+            function dibujarCuadro(timestamp) {
+                ctx.clearRect(0, 0, width, height);
+
+                // Destellos y bokeh navideño / año nuevo
+                for (const d of destellos) {
+                    d.fase += d.vel;
+                    const alpha = 0.14 + (Math.sin(d.fase) + 1) * 0.22;
+                    ctx.beginPath();
+                    ctx.arc(d.x, d.y, d.r * 2.2, 0, Math.PI * 2);
+                    ctx.fillStyle = `${d.colorBase}${alpha.toFixed(2)})`;
+                    ctx.fill();
+                }
+
+                // Nieve suave de Navidad
+                for (const c of copos) {
+                    if (!reduceMotion) {
+                        c.fase += 0.018;
+                        c.x += c.vx + Math.sin(c.fase) * 0.28;
+                        c.y += c.vy;
+
+                        if (c.y > height + 10) {
+                            c.y = -10;
+                            c.x = Math.random() * width;
+                        }
+                        if (c.x > width + 10) c.x = -10;
+                        if (c.x < -10) c.x = width + 10;
+                    }
+
+                    ctx.beginPath();
+                    ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+                    ctx.fillStyle = c.dorado
+                        ? `rgba(255, 223, 128, ${c.opacidad})`
+                        : `rgba(255, 255, 255, ${c.opacidad})`;
+                    ctx.fill();
+                }
+
+                // Juegos pirotécnicos desde el logo y en todo el fondo
+                if (!reduceMotion) {
+                    if (timestamp - ultimoCoheteLogo > 2200 && cohetes.length < 8) {
+                        lanzarFuegoDesdeLogo(false);
+                        ultimoCoheteLogo = timestamp;
+                    }
+
+                    if (timestamp - ultimoCohete > 1150 && cohetes.length < 8) {
+                        lanzarCohete();
+                        if (Math.random() < 0.35) {
+                            lanzarCohete();
+                        }
+                        ultimoCohete = timestamp;
+                    }
+
+                    ctx.save();
+                    ctx.globalCompositeOperation = 'lighter';
+
+                    for (let i = ondasExplosion.length - 1; i >= 0; i--) {
+                        const o = ondasExplosion[i];
+                        o.radio += (o.maxRadio - o.radio) * 0.18;
+                        o.vida -= 0.08;
+                        if (o.vida <= 0) {
+                            ondasExplosion.splice(i, 1);
+                            continue;
+                        }
+                        const grad = ctx.createRadialGradient(o.x, o.y, 0, o.x, o.y, o.radio);
+                        grad.addColorStop(0, o.color);
+                        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+                        ctx.globalAlpha = o.vida * 0.32;
+                        ctx.beginPath();
+                        ctx.arc(o.x, o.y, o.radio, 0, Math.PI * 2);
+                        ctx.fillStyle = grad;
+                        ctx.fill();
+                    }
+
+                    for (let i = cohetes.length - 1; i >= 0; i--) {
+                        const r = cohetes[i];
+                        r.estela.push({ x: r.x, y: r.y });
+                        if (r.estela.length > 11) r.estela.shift();
+
+                        r.x += r.vx;
+                        r.y += r.vy;
+                        r.vy += r.desdeLogo ? 0.032 : 0.055;
+
+                        // Chispitas de pólvora cayendo del cohete al subir
+                        if (Math.random() < 0.45) {
+                            agregarChispa({
+                                x: r.x,
+                                y: r.y,
+                                vx: (Math.random() - 0.5) * 0.6,
+                                vy: 0.4 + Math.random() * 0.8,
+                                vida: 0.55,
+                                decaimiento: 0.03,
+                                gravedad: 0.03,
+                                radio: 1.1,
+                                color: '#FFD700',
+                                parpadeo: false,
+                                estela: []
+                            });
+                        }
+
+                        for (let t = 0; t < r.estela.length; t++) {
+                            const punto = r.estela[t];
+                            const progreso = (t + 1) / r.estela.length;
+                            ctx.globalAlpha = progreso * 0.7;
+                            ctx.beginPath();
+                            ctx.arc(punto.x, punto.y, 2.2 * progreso, 0, Math.PI * 2);
+                            ctx.fillStyle = r.color;
+                            ctx.fill();
+                        }
+
+                        ctx.globalAlpha = 0.95;
+                        ctx.beginPath();
+                        ctx.arc(r.x, r.y, r.desdeLogo ? 2.8 : 2.5, 0, Math.PI * 2);
+                        ctx.fillStyle = '#FFF8DC';
+                        ctx.fill();
+
+                        if (r.y <= r.objetivoY || r.vy >= -0.45) {
+                            explotarCohete(r.x, r.y, r.color, {
+                                cantidad: r.desdeLogo
+                                    ? (window.innerWidth < 768 ? 34 : 46)
+                                    : (window.innerWidth < 768 ? 40 : 60),
+                                escalaVel: r.desdeLogo ? 1.0 : 1.15
+                            });
+                            cohetes.splice(i, 1);
+                        }
+                    }
+
+                    for (let i = chispas.length - 1; i >= 0; i--) {
+                        const s = chispas[i];
+                        s.estela.push({ x: s.x, y: s.y });
+                        if (s.estela.length > 5) s.estela.shift();
+
+                        s.x += s.vx;
+                        s.y += s.vy;
+                        s.vx *= 0.965;
+                        s.vy = s.vy * 0.965 + s.gravedad;
+                        s.vida -= s.decaimiento;
+
+                        if (s.vida <= 0) {
+                            chispas.splice(i, 1);
+                            continue;
+                        }
+
+                        const brilloParpadeo = s.parpadeo ? (0.55 + Math.random() * 0.45) : 1;
+
+                        if (s.estela.length > 1) {
+                            ctx.beginPath();
+                            ctx.moveTo(s.estela[0].x, s.estela[0].y);
+                            for (let t = 1; t < s.estela.length; t++) {
+                                ctx.lineTo(s.estela[t].x, s.estela[t].y);
+                            }
+                            ctx.lineTo(s.x, s.y);
+                            ctx.strokeStyle = s.color;
+                            ctx.lineWidth = s.radio * 0.85;
+                            ctx.globalAlpha = Math.max(0, s.vida * 0.48 * brilloParpadeo);
+                            ctx.stroke();
+                        }
+
+                        ctx.globalAlpha = Math.max(0, s.vida * 0.88 * brilloParpadeo);
+                        ctx.beginPath();
+                        ctx.arc(s.x, s.y, s.radio, 0, Math.PI * 2);
+                        ctx.fillStyle = s.color;
+                        ctx.fill();
+                    }
+
+                    ctx.restore();
+                    animationId = requestAnimationFrame(dibujarCuadro);
+                }
+            }
+
+            redimensionar();
+            window.addEventListener('resize', redimensionar);
+
+            if (reduceMotion) {
+                dibujarCuadro(0);
+            } else {
+                animationId = requestAnimationFrame(dibujarCuadro);
+                document.addEventListener('visibilitychange', () => {
+                    if (document.hidden && animationId) {
+                        cancelAnimationFrame(animationId);
+                        animationId = null;
+                    } else if (!document.hidden && !animationId) {
+                        ultimoCohete = performance.now();
+                        ultimoCoheteLogo = performance.now();
+                        animationId = requestAnimationFrame(dibujarCuadro);
+                    }
+                });
+            }
+        }
         window.addEventListener('DOMContentLoaded', () => {
+            iniciarLucesNavidad();
+            iniciarFondoFestivo();
             cambiarSeccion('catalogo');
             iniciarCambioLogo();
             actualizarEstadoTienda();
             setInterval(actualizarEstadoTienda, 60000);
+
+            const logoWrapper = document.querySelector('.logo-wrapper');
+            if (logoWrapper) {
+                logoWrapper.addEventListener('click', () => {
+                    activarPulsoLogo();
+                    if (typeof window.dispararFuegoLogo === 'function') {
+                        window.dispararFuegoLogo(true);
+                    }
+                });
+            }
         });
     </script>
 
