@@ -441,6 +441,7 @@
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
             gap: 28px;
+            align-items: start;
         }
 
         .cat-card {
@@ -523,8 +524,8 @@
         .card-media-container {
             position: relative;
             width: 100%;
-            height: 245px;
-            margin-bottom: 16px;
+            height: auto;
+            margin-bottom: 8px;
             border-radius: 16px;
             overflow: hidden;
             background: radial-gradient(circle at center, rgba(255, 255, 255, 0.04) 0%, rgba(10, 10, 14, 0.6) 100%);
@@ -533,28 +534,34 @@
         }
 
         .cat-card img,
-        .card-media-container img,
-        .card-media-container video {
+        .card-media-container img {
+            display: block;
             width: 100%;
-            height: 245px;
-            object-fit: contain;
+            height: auto;
             border-radius: 16px;
-            margin-bottom: 0;
+            margin-bottom: 8px;
             transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
+        }
+
+        .card-media-container img {
+            margin-bottom: 0;
         }
 
         .card-media-container video {
             position: absolute;
-            top: 0;
-            left: 0;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 16px;
             opacity: 0;
             pointer-events: none;
             object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.4s ease;
         }
 
         .cat-card:hover img,
         .cat-card:hover .card-media-container video {
-            transform: scale(1.07);
+            transform: scale(1.04);
         }
 
         .card-media-container.video-activo img {
@@ -1352,7 +1359,7 @@
                 <div class="cat-card">
                     <div class="card-media-container" onmouseenter="playCardVideo(this)"
                         onmouseleave="pauseCardVideo(this)" ontouchstart="playCardVideo(this)">
-                        <img src="gorrras.jpeg" alt="Gorras" loading="lazy">
+                        <img src="gorrasp2.jpeg" alt="Gorras" loading="lazy">
                         <video src="gorrasss.mp4" muted loop playsinline></video>
                     </div>
                     <h3>Gorras</h3>
